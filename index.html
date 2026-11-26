@@ -21,10 +21,24 @@
   /* portada */
   .hero {
     position: relative; overflow: hidden; text-align: center; color: #fff;
-    background: radial-gradient(120% 90% at 50% 0%, #2f6449 0%, var(--verde) 55%, #142f23 100%);
-    padding: 34px 20px 64px;
+    background: #142f23 url("selva.jpg") center / cover no-repeat;
+    min-height: min(78vh, 620px); padding: 48px 20px 70px;
+    display: flex; flex-direction: column; justify-content: center;
   }
-  .hero svg.leaf { position: absolute; width: 190px; opacity: .14; fill: #cfe6d6; }
+  /* video aéreo de la selva */
+  .hero video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    animation: vuelo 26s ease-in-out infinite alternate;
+  }
+  @keyframes vuelo { from { transform: scale(1.05); } to { transform: scale(1.18) translateY(-2%); } }
+  .hero .veil {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 45% at 50% 40%, rgba(10,30,20,.15), rgba(10,30,20,0) 70%),
+      linear-gradient(180deg, rgba(8,24,16,.45) 0%, rgba(8,24,16,.10) 35%, rgba(8,24,16,.25) 65%, rgba(8,24,16,.70) 100%);
+  }
+  .hero .tag, .hero .sub { text-shadow: 0 2px 14px rgba(0,0,0,.65), 0 0 2px rgba(0,0,0,.4); }
+  @media (prefers-reduced-motion: reduce) { .hero video { animation: none; } }
   .badge {
     width: 210px; height: 210px; margin: 0 auto; border-radius: 50%; background: #fff;
     display: grid; place-items: center; box-shadow: 0 14px 40px rgba(0,0,0,.35), 0 0 0 6px rgba(178,141,87,.55);
@@ -84,11 +98,9 @@
 </head>
 <body>
 <header class="hero">
-  <svg class="leaf" viewBox="0 0 200 200" style="left:-50px; top:-30px; transform:rotate(140deg)"><use href="#hoja"/></svg>
-  <svg class="leaf" viewBox="0 0 200 200" style="right:-50px; top:-30px; transform:rotate(-140deg)"><use href="#hoja"/></svg>
-  <svg class="leaf" viewBox="0 0 200 200" style="left:-60px; bottom:-40px; transform:rotate(50deg)"><use href="#hoja"/></svg>
-  <svg class="leaf" viewBox="0 0 200 200" style="right:-60px; bottom:-40px; transform:rotate(-50deg)"><use href="#hoja"/></svg>
-  <div class="wrap">
+  <video src="selva.mp4" poster="selva.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative; z-index:1">
     <div class="badge"><img src="logo.png" alt="Hotel y Restaurante Las Heliconias"></div>
     <div class="tag">Sabores auténticos con el mejor sazón</div>
     <div class="sub">NUESTRO MENÚ</div>
