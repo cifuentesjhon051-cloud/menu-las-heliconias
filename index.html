@@ -14,7 +14,7 @@
     --rojo: #c41f3b; --dorado: #b28d57; --tinta: #22201c;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 118px; }
+  html { scroll-padding-top: 118px; }
   body { background: var(--crema); color: var(--tinta); font-family: "Cormorant Garamond", Georgia, serif; -webkit-font-smoothing: antialiased; }
   .wrap { max-width: 640px; margin: 0 auto; }
 
@@ -141,20 +141,49 @@
     </section>`).join("");
 
   // categoría activa al desplazarse
+  // Importante: no usar scrollIntoView aquí; en celulares interrumpe el deslizamiento de la página.
   const chipEls = [...chips.children];
+  const bar = document.querySelector(".bar");
+  const barH = () => bar.getBoundingClientRect().height;
   const setOn = id => chipEls.forEach(c => {
     const on = c.dataset.id === id; c.classList.toggle("on", on);
-    if (on) c.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    if (on) {
+      // mueve solo la barra de categorías (horizontal), nunca la página
+      const left = c.offsetLeft - (chips.clientWidth - c.offsetWidth) / 2;
+      chips.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
   });
-  let current = null;
-  const onScroll = () => {
-    let id = MENU[0].id;
-    for (const s of document.querySelectorAll(".sec")) {
-      if (s.style.display !== "none" && s.getBoundingClientRect().top < 140) id = s.id;
+
+  let current = null, lockUntil = 0, ticking = false;
+  const spy = () => {
+    ticking = false;
+    if (Date.now() < lockUntil) return;
+    const line = barH() + 24;
+    const visibles = [...document.querySelectorAll(".sec")].filter(s => s.style.display !== "none");
+    if (!visibles.length) return;
+    let id = visibles[0].id;
+    for (const s of visibles) if (s.getBoundingClientRect().top <= line) id = s.id;
+    // al llegar al final de la página, marcar la última sección visible
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+      const last = visibles[visibles.length - 1];
+      if (last.getBoundingClientRect().top < innerHeight * 0.6) id = last.id;
     }
     if (id !== current) { current = id; setOn(id); }
   };
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
+
+  // al tocar una categoría: ir a la sección sin que los botones parpadeen en el camino
+  chips.addEventListener("click", e => {
+    const c = e.target.closest(".chip"); if (!c) return;
+    e.preventDefault();
+    const sec = document.getElementById(c.dataset.id);
+    current = c.dataset.id; setOn(current);
+    lockUntil = Date.now() + 900;
+    const top = sec.getBoundingClientRect().top + scrollY - barH() + 2;
+    scrollTo({ top, behavior: "smooth" });
+  });
+  addEventListener("scrollend", () => { lockUntil = 0; spy(); });
 
   // búsqueda
   document.getElementById("q").addEventListener("input", e => {
