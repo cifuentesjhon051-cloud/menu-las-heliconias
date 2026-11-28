@@ -35,7 +35,7 @@ window.MENU = [
       { n: "Hamburguesa de Patacón", d: "Opcional", p: 20000 },
       { n: "Hamburguesa de Pollo", p: 15000 },
       { n: "Hamburguesa Doble Carne", p: 25000 },
-      { n: "Hamburguesa Especial de Carne", p: 18000 },
+      { n: "Hamburguesa Especial de Carne", p: 25000 },
       { n: "Perro Caliente", p: 12000 },
       { n: "Perro Ranchero", p: 14000 },
       { n: "Picada 60", p: 60000 },
@@ -94,14 +94,17 @@ window.MENU = [
       { n: "Arroz Mixto", p: 30000 },
       { n: "Arroz Paisa", p: 30000 },
       { n: "Arroz Ranchero", p: 30000 },
+      { n: "Baby Beef", p: 35000 },
       { n: "Bandeja Paisa", p: 30000 },
       { n: "Camarones Apanados", p: 30000 },
-      { n: "Churrasco de Cerdo", p: 25000 },
+      { n: "Churrasco a la Parrilla", d: "Cerdo o res", p: 35000 },
+      { n: "Churrasco Mar y Tierra", p: 40000 },
       { n: "Costilla BBQ", p: 30000 },
       { n: "Costilla Especial de Cerdo", p: 30000 },
       { n: "Patacón con Todo", p: 30000 },
       { n: "Pechuga Ranchera", p: 30000 },
-      { n: "Tilapia Especial", p: 30000 }
+      { n: "Tilapia Especial", p: 30000 },
+      { n: "Tomahawk de Cerdo", p: 45000 }
     ]
   }
 ];
