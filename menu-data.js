@@ -38,8 +38,8 @@ window.MENU = [
       { n: "Hamburguesa Especial de Carne", p: 25000 },
       { n: "Perro Caliente", p: 12000 },
       { n: "Perro Ranchero", p: 14000 },
-      { n: "Picada", p: 60000 },
-      { n: "Picada", p: 30000 },
+      { n: "Picada Grande", p: 60000 },
+      { n: "Picada Pequeña", p: 30000 },
       { n: "Salchipapa Ranchera Gratinada", p: 20000 },
       { n: "Salchipapas", p: 17000 },
       { n: "Sándwich Jamón y Queso", p: 5000 }
