@@ -116,14 +116,13 @@
   .claro .it .p { color: var(--tinta); }
   .oscuro .it .p { color: var(--oro); }
 
-  /* interludio: selva de Mocoa, tucán y jugos */
+  /* interludio: tucán y jugos sobre la selva */
   .interludio { position: relative; z-index: 1; height: 300px; margin-top: 20px; }
   .interludio .selva {
-    position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 78%; object-fit: cover;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%); mask-image: linear-gradient(180deg, transparent 0%, #000 40%);
+    position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 86%; object-fit: cover; object-position: 78% 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 25%); mask-image: linear-gradient(180deg, transparent 0%, #000 25%);
   }
   .interludio .tucan { position: absolute; left: -16%; bottom: 0; width: 66%; }
-  .interludio .jugos { position: absolute; right: -2%; bottom: -4px; width: 66%; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
 
   /* plato destacado en óvalo dorado */
   .plato { position: relative; z-index: 1; padding: 30px 20px 34px; display: flex; justify-content: center; }
@@ -175,9 +174,8 @@
   <div class="claro">
     <div class="wrap" id="zona-clara"></div>
     <div class="wrap interludio" id="interludio">
-      <img class="selva" src="img/selva-mocoa.jpg" alt="" aria-hidden="true" loading="lazy">
+      <img class="selva" src="img/selva-jugos.jpg" alt="Jugos naturales en la selva" loading="lazy">
       <img class="tucan" src="img/tucan.png" alt="Tucán" loading="lazy">
-      <img class="jugos" src="img/jugos.png" alt="Jugos naturales" loading="lazy">
     </div>
   </div>
   <div class="oscuro">
@@ -194,7 +192,7 @@
   <div class="fuego" aria-hidden="true"></div>
   <div class="lema2">SABORES AUTÉNTICOS CON EL MEJOR SAZÓN</div>
   <div class="cred">Hotel y Restaurante Las Heliconias · Putumayo, Colombia<br>
-    Fotos: jaguar – Steve Wilson (CC BY 2.0) · brasas – ptc24 (CC BY 2.0) · parrilla – ctaloi (CC BY-SA 2.0) · bandeja paisa – secretlondon123 (CC BY-SA 2.0) · jugos – khawkins04 (CC BY 2.0) · selva de Mocoa – Samuel Julián Morales Bermeo (CC BY-SA 4.0) · tucán – Andy Morffew (CC BY 2.0) · hojas – Artem Beliaikin (CC0) · humo – rawpixel (CC0)</div>
+    Fotos: jaguar – Steve Wilson (CC BY 2.0) · brasas – ptc24 (CC BY 2.0) · parrilla – ctaloi (CC BY-SA 2.0) · bandeja paisa – Jdvillalobos (CC BY-SA 4.0) · selva de Mocoa – Samuel Julián Morales Bermeo (CC BY-SA 4.0) · tucán – Andy Morffew (CC BY 2.0) · hojas – Artem Beliaikin (CC0) · humo – rawpixel (CC0)</div>
 </footer>
 
 <script src="menu-data.js"></script>
